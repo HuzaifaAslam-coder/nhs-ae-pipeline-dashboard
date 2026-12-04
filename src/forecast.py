@@ -92,6 +92,10 @@ def draw(y, fc, target_month, target, label, path):
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.tick_params(colors=INK)
     ax.set_title(f"{label}: forecast to {tm:%B %Y}", loc="left", fontsize=12, color=INK, pad=12)
+    note = f"Model fitted on data from {fc.attrs['train_start']}."
+    if fc.attrs.get("not_validated"):
+        note = "NOT VALIDATED: the SARIMA forecast had a larger error than a naive baseline in the rolling-origin test. Do not rely on it. " + note
+    ax.text(0.0, 1.01, note, transform=ax.transAxes, fontsize=7.5, color=("#b3261e" if fc.attrs.get("not_validated") else MUTED), va="bottom")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), frameon=False, fontsize=8, ncol=4)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -141,6 +145,9 @@ def main():
                        "lo80": mean - norm.ppf(0.9) * se, "hi80": mean + norm.ppf(0.9) * se,
                        "lo95": mean - 1.96 * se, "hi95": mean + 1.96 * se}, index=idx)
     fc.attrs["best_name"] = best
+    base_mae = min(summ.loc["naive", "MAE"], summ.loc["seasonal_naive", "MAE"])
+    fc.attrs["not_validated"] = bool(summ.loc[best, "MAE"] > base_mae)
+    fc.attrs["train_start"] = f"{y.index.min():%B %Y}"
     p_hit = 1 - norm.cdf((a.target - mean[-1]) / se[-1])
     print(f"Forecast with {best} (best SARIMA by validation MAE):")
     print(fc.round(1).rename(columns={"best": best}).to_string(), "\n")
@@ -150,6 +157,9 @@ def main():
     print(f"Chance of reaching {a.target:g}% by {idx[-1]:%B %Y} on the normal approximation: {chance}. "
           f"Validation coverage of the 95% interval for {best}: {100 * summ.loc[best, 'coverage95']:.0f}%.")
 
+    if fc.attrs["not_validated"]:
+        print(f"\nWARNING: {best} had MAE {summ.loc[best, 'MAE']:.2f}, worse than the best naive baseline ({base_mae:.2f}). "
+              "Do not rely on this forecast or on the chance of reaching the target.")
     tag = f"{a.source}_{a.kind}" + (f"_{a.org}" if a.org else "")
     out = Path(a.out_dir)
     draw(y, fc, a.target_month, a.target, label, out / f"forecast_{tag}.png")
