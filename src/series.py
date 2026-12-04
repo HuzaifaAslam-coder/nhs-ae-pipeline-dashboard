@@ -43,7 +43,7 @@ def load_series(source="england", kind="all", org=None, start="2019-04", end=Non
         if d.empty:
             raise SystemExit(f"No rows for organisation code {org}")
         s = pd.Series(d["value"].values, index=pd.to_datetime(d["month_start"]))
-        label = f"{d['org_name'].iloc[-1].title()} ({org}), " + ("all A&E types" if kind == "all" else "Type 1 departments")
+        label = f"{d['org_name'].iloc[-1].title().replace('Nhs','NHS')} ({org}), " + ("all A&E types" if kind == "all" else "Type 1 departments")
     else:
         raise SystemExit("source must be england or trust")
 
