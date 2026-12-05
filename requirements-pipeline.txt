@@ -1,0 +1,5 @@
+# Full pipeline: download, ingest, clean, compare, SPC, forecast, dashboard export
+-r requirements.txt
+xlrd
+openpyxl
+statsmodels

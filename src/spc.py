@@ -164,8 +164,11 @@ def draw(d, title, path, note_events=True):
     ax.plot([], [], color=INK, label="Mean")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), frameon=False, fontsize=8, ncol=5)
     fig.tight_layout()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    if hasattr(path, "write"):                       # an in-memory buffer (used by the dashboard)
+        fig.savefig(path, format="png")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(path)
     plt.close(fig)
 
 

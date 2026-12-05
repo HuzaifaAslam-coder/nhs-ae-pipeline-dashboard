@@ -91,7 +91,7 @@ def draw(y, fc, target_month, target, label, path):
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.tick_params(colors=INK)
-    ax.set_title(f"{label}: forecast to {tm:%B %Y}", loc="left", fontsize=12, color=INK, pad=12)
+    ax.set_title(f"{label}: forecast to {tm:%B %Y}", loc="left", fontsize=12, color=INK, pad=24)
     note = f"Model fitted on data from {fc.attrs['train_start']}."
     if fc.attrs.get("not_validated"):
         note = "NOT VALIDATED: the SARIMA forecast had a larger error than a naive baseline in the rolling-origin test. Do not rely on it. " + note

@@ -1,0 +1,6 @@
+# Dashboard (app.py)
+streamlit
+pandas
+numpy
+scipy
+matplotlib
