@@ -90,7 +90,3 @@ The data are the NHS England A&E Attendances and Emergency Admissions statistics
 Contains public sector information licensed under the Open Government Licence v3.0.
 
 This is an independent project. It is not an official NHS England product and is not endorsed by NHS England. The repository's code is MIT licensed; the data keep their original licence.
-
-## Acknowledgements
-
-Claude (Anthropic) helped plan the project, write the analysis code and draft the documentation. The author is responsible for checking every claim.
