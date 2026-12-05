@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import altair as alt
 import streamlit as st
 from scipy.stats import norm
 
@@ -268,7 +269,19 @@ def page_quality():
         st.write(f"{len(flag):,} organisation-months from {flag['org_code'].nunique()} organisations are flagged "
                  f"({flag['month'].min():%B %Y} to {flag['month'].max():%B %Y}): Type 1 departments with at least 1,000 attendances and zero four-hour breaches. "
                  "They are left out of the comparable series.")
-        st.bar_chart(per_month)
+        chart_df = per_month.reset_index()
+        chart_df.columns = ["month", "organisations"]
+        chart = (
+            alt.Chart(chart_df)
+            .mark_bar(color="#005eb8")
+            .encode(
+                x=alt.X("month:T", title=None),
+                y=alt.Y("organisations:Q", title="Organisations flagged",
+                        scale=alt.Scale(domain=[0, 16])),
+                tooltip=[alt.Tooltip("month:T", format="%b %Y"), "organisations:Q"],
+            )
+        )
+        st.altair_chart(chart, width="stretch")
         by_org = flag.groupby(["org_code", "org_name"]).agg(months=("month", "size"), first=("month", "min"), last=("month", "max")).reset_index()
         by_org["first"], by_org["last"] = by_org["first"].dt.strftime("%b %Y"), by_org["last"].dt.strftime("%b %Y")
         by_org["org_name"] = by_org["org_name"].map(nice_name)
