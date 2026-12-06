@@ -70,6 +70,23 @@ py src/forecast.py --source trust --org RM3 --train-start 2023-04
 | `docs/` | Data quality notes and figures |
 | `dashboard_data/` | Compact CSV files for the dashboard |
 
+## Tools
+
+| Purpose | Tool |
+| --- | --- |
+| Language | Python 3.14.2 (Windows) |
+| Data handling | pandas 3.0.1, NumPy |
+| Storage | SQLite (raw text tables with a SHA-256 hash per source file, plus the cleaned `ae_monthly` table) |
+| Statistics | SciPy; XmR control limits calculated in `src/spc.py` |
+| Forecasting | statsmodels (SARIMA), with naive and seasonal naive baselines |
+| Charts | matplotlib |
+| Dashboard | Streamlit 1.68.0, pyarrow 26.0.1 |
+| Reading NHS England Excel files | xlrd, openpyxl |
+| Testing the dashboard | Streamlit AppTest, run on synthetic data |
+| Version control | Git and GitHub |
+
+Dashboard-only dependencies are in `requirements.txt`. The full pipeline (download, ingest, clean, SPC, forecast) needs `requirements-pipeline.txt`.
+
 ## Method notes
 
 - **SPC.** Individuals and moving-range (XmR) charts. The mean and limits come from a baseline period, with limits at the mean plus or minus 2.66 times the average moving range. Signals: a point outside the limits, seven points on one side of the mean, seven points rising or falling, and two of three points beyond the 2-sigma line. Rule names follow the NHSRplotthedots package; the thresholds have not been checked against its documentation line by line. The baselines (April 2019 to February 2020 and April 2023 to March 2024) are the analyst's choice, and both contain signals, so the means and limits are rough.
@@ -94,7 +111,3 @@ The data are the NHS England A&E Attendances and Emergency Admissions statistics
 Contains public sector information licensed under the Open Government Licence v3.0.
 
 This is an independent project. It is not an official NHS England product and is not endorsed by NHS England. The repository's code is MIT licensed; the data keep their original licence.
-
-## Acknowledgements
-
-Claude (Anthropic) helped plan the project, write the analysis code and draft the documentation. The author is responsible for checking every claim.
