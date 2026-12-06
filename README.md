@@ -1,4 +1,5 @@
 # NHS A&E four-hour performance: pipeline, SPC charts and forecast check
+**Live dashboard:** https://nhs-ae-pipeline-dashboard.streamlit.app/
 
 A small, reproducible pipeline that turns NHS England's monthly A&E files into a checked SQL database, then reports four-hour performance with statistical process control (SPC) charts and a forecast whose accuracy is tested before it is trusted. A Streamlit dashboard sits on top.
 
