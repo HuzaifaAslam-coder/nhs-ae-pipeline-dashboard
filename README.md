@@ -4,6 +4,10 @@ A small, reproducible pipeline that turns NHS England's monthly A&E files into a
 
 Data: April 2019 to October 2026, 91 monthly files, 18,940 organisation rows. Everything runs from scripts, and the raw files are stored unchanged with a hash so revised months are detected.
 
+![England four-hour performance, SPC chart](docs/figures/spc_england_all.png)
+
+![England forecast to March 2027](docs/figures/forecast_england_all.png)
+
 ## What it found
 
 All numbers below are from the scripts in this repository. Where a result is uncertain, the caveat is next to it.
