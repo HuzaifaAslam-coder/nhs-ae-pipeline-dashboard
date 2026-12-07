@@ -105,6 +105,10 @@ Dashboard-only dependencies are in `requirements.txt`. The full pipeline (downlo
 - The latest months may be provisional and revised after download. Files were downloaded on 3 December 2026.
 - The month of the 2023 recovery plan and the dates of the incentive months are marked on the charts but still need a source.
 
+## Author
+
+Huzaifa Aslam · MSc Data Science, University of Chester · [GitHub](https://github.com/HuzaifaAslam-coder)
+
 ## Data and licence
 
 The data are the NHS England A&E Attendances and Emergency Admissions statistics, published by NHS England, which licenses its statistics under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
